@@ -3,3 +3,4 @@ FİTİKİLİ - Vercel kurulumu
 2) Vercel > projeniz > Storage > Create Database > Upstash (Redis) > projeye bağlayın.
 3) Projeyi yeniden yayınlayın (Redeploy).
 4) İkiniz de uygulamayı açın, aynı "Ortak kod"u yazıp kendi profilinizi seçin.
+
