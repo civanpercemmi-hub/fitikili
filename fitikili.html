@@ -187,7 +187,7 @@ function pickView(){
 function appView(){
   const o=S.user==='mutlu'?'sevgi':'mutlu';
   let h=`<div class="top"><a class="pill hm" href="./?u=${S.user}" aria-label="Yuvamız">🏠</a><img class="hl" src="${lg()}" alt="FİTİKİLİ"><div class="nm">${NAMES[S.user]}<small>${syncTxt()}</small></div>${av(S.user,40)}
-  <button class="pill" data-a="pick" data-u="${o}">${NAMES[o]}’e geç</button></div>
+  </div>
   <div class="tabs"><button class="${ui.tab==='cal'?'on':''}" data-a="tab" data-v="cal">Takvim</button><button class="${ui.tab==='tog'?'on':''}" data-a="tab" data-v="tog">Birlikte</button><button class="${ui.tab==='meas'?'on':''}" data-a="tab" data-v="meas">Ölçüm</button><button class="${ui.tab==='prof'?'on':''}" data-a="tab" data-v="prof">Profil</button></div>`;
   return h+(ui.tab==='cal'?calView():ui.tab==='tog'?togView():ui.tab==='meas'?measView():profView());
 }
