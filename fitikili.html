@@ -541,7 +541,7 @@ function parseSheet(text){
   const out={d:null,w:null,f:null,fm:null,m:null,notes:[],level:'low'};
   const dm=t.match(/(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
   if(dm&&+dm[2]>=1&&+dm[2]<=12&&+dm[3]>=1&&+dm[3]<=31)out.d=dm[1]+'-'+String(+dm[2]).padStart(2,'0')+'-'+String(+dm[3]).padStart(2,'0');
-  const tbw=one('T\\.?\\s?B\\.?\\s?W\\.?\\s*[:;]\\s*'+NUM,15,80),pro=one('Protein\\s*[:;]\\s*'+NUM,2,40),min=one('Mineral\\s*[:;]\\s*'+NUM,1,12);
+  const tbw=one('T\\.?\\s?B\\.?\\s?W\\.?\\s*[:;]\\s*'+NUM,15,80),pro=one('Protein\\s*[:;]\\s*'+NUM,2,40),min=mode([...all('Mineral\\s*(?:/\\s*[A-Za-z]+)?\\s+'+NUM,1,12),...all('Mineral\\s*[:;]\\s*'+NUM,1,12)]);
   let fat=one('Body\\s*Fat\\s*[:;]\\s*'+NUM,1,90);
   if(fat==null){const c=all('Body\\s*Fat[^\\d\\n]{0,14}'+NUM,3,60);fat=mode(c)}
   const S=(tbw!=null&&pro!=null&&min!=null&&fat!=null)?Math.round((tbw+pro+min+fat)*10)/10:null;
