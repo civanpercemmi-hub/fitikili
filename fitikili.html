@@ -485,9 +485,9 @@ function measView(){
   let h=`<div class="card"><h3 class="h3">Ölçümlerim</h3>`;
   if(!last)h+=`<div class="muted">Henüz ölçüm yok. Aylık ölçüm sonucunu aşağıdan ekle; sonraki aylarda aradaki değişimi burada göreceksin.</div></div>`;
   else{
-    h+=`<div class="muted" style="margin-bottom:10px">Son ölçüm: ${mfull(last.d)}${prev?` · önceki: ${mfull(prev.d)}`:''}</div><div class="mgrid">`;
+    h+=`<div class="muted" style="margin-bottom:10px">Son ölçüm: ${mfull(last.d)}${prev?` · önceki: ${mfull(prev.d)}`:''}${L.length>2?` · ilk: ${mfull(L[0].d)}`:''}</div><div class="mgrid">`;
     [['w','Kilo','kg'],['f','Yağ oranı','%'],['fm','Yağ kütlesi','kg'],['m','Kas kütlesi','kg']].forEach(([k,n,u])=>{
-      const v=mval(last,k);h+=`<div class="mt"><small>${n}</small><b>${fn(v)} <i>${v==null?'':u}</i></b><div>${prev?chip(k,prev,last):''}</div></div>`});
+      const v=mval(last,k);h+=`<div class="mt"><small>${n}</small><b>${fn(v)} <i>${v==null?'':u}</i></b><div>${prev?chip(k,prev,last):''}</div>${L.length>2?`<div style="margin-top:4px"><small style="display:block;opacity:.7">İlk ölçümden (${ml(L[0].d)})</small>${chip(k,L[0],last)}</div>`:''}</div>`});
     h+=`</div>`;
     if(last.b!=null)h+=`<div class="muted" style="margin-top:10px">Bel: ${fn(last.b)} cm ${prev?chip('b',prev,last):''}</div>`;
     if(last.n)h+=`<div class="muted" style="margin-top:6px">Not: ${esc(last.n)}</div>`;
@@ -554,7 +554,7 @@ function parseSheet(text){
   if(w!=null&&fat!=null){const calc=Math.round(fat/w*1000)/10;const hit=pc.find(v=>Math.abs(v-calc)<=0.45);out.f=hit!=null?hit:calc}
   else if(pc.length)out.f=mode(pc);
   const sc=all('S\\.?\\s?L\\.?\\s?M\\.?[^\\d\\n:]{0,14}'+NUM,20,100);
-  if(w!=null&&fat!=null&&min!=null){const der=Math.round((w-fat-min)*10)/10;const hit=sc.find(v=>Math.abs(v-der)<=0.45);out.m=hit!=null?hit:der}
+  if(w!=null&&fat!=null&&min!=null){const der=Math.round((w-fat-min)*10)/10;const hit=sc.find(v=>Math.abs(v-der)<=0.45);out.m=(hit!=null||!sc.length)?der:der}
   else if(sc.length)out.m=mode(sc);
   const got=[out.w,out.f,out.fm,out.m].filter(v=>v!=null).length;
   out.level=(sure&&got===4)?'high':(S!=null&&got===4)?'mid':got>=3?'mid':'low';
