@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const PARTS = ['mutlu', 'sevgi', 'shared', 'market', 'goals'];
+const PARTS = ['mutlu', 'sevgi', 'shared', 'market', 'goals', 'trips'];
 
 async function cmd(args) {
   const r = await fetch(URL_, {

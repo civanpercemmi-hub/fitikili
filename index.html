@@ -112,11 +112,11 @@ let ST=ld('sporTakip',null),Y=ld('yuva',{code:''}),M=ld('yuvaMarket',{items:[],h
 M.items=M.items||[];M.h=M.h||{};M.ts=M.ts||0;
 let G=ld('yuvaGoals',{items:[]});G.items=G.items||[];
 const PS={market:{o:M,key:'yuvaMarket',dirty:0,ts:0},goals:{o:G,key:'yuvaGoals',dirty:0,ts:0}};const anyDirty=()=>PS.market.dirty||PS.goals.dirty;if(!Y.code&&ST&&ST.code)Y.code=ST.code;
-const qu=new URLSearchParams(location.search).get('u');
-let ui={gk:'book',gres:[],gmsg:'',gbusy:false,gsd:false,gdraft:'',user:(qu==='mutlu'||qu==='sevgi')?qu:null,view:'home',err:'',sd:false,flash:'',draft:''};
+const qu=new URLSearchParams(location.search).get('u'),qv=new URLSearchParams(location.search).get('v');
+let ui={gk:'book',gres:[],gmsg:'',gbusy:false,gsd:false,gdraft:'',user:(qu==='mutlu'||qu==='sevgi')?qu:null,view:(qv==='goals')?'goals':'home',err:'',sd:false,flash:'',draft:''};
 function nav(u,v,push,k){ui.user=u;ui.view=v;ui.err='';if(k)ui.gk=k;const st={u:u,v:v,k:ui.gk};if(push===false)return;try{history.pushState(st,'')}catch(e){}}
 window.addEventListener('popstate',e=>{const s=e.state;if(s&&s.u){ui.user=s.u;ui.view=s.v||'home';if(s.k)ui.gk=s.k}else{ui.user=null;ui.view='home'}render();if(ui.user&&Y.code)sync()});
-try{history.replaceState(ui.user?{u:ui.user,v:'home'}:{u:null,v:'home'},'',location.pathname)}catch(e){}
+try{history.replaceState(ui.user?{u:ui.user,v:ui.view}:{u:null,v:'home'},'',location.pathname)}catch(e){}
 let SYNC='',busy=false,pushT=null;
 /* xmas: home-screen icon */
 let SN={on:false,cv:null,fl:[],raf:0};
@@ -225,7 +225,8 @@ function gBody(){
 }
 function goalsView(){
   const tiles=Object.keys(GK).map(k=>{const K=GK[k],o=gOpen(k).length,d=gDone(k).length;return `<button class="hc" data-a="gopen" data-k="${k}"><span class="ic s" style="background:${K.bg};font-size:34px;box-shadow:none">${K.ic}</span><span class="t"><b>${K.n}</b><small>${o} ${K.todo.toLocaleLowerCase('tr')} · ${d} ${K.done.toLocaleLowerCase('tr')}</small></span>${o?`<span class="badge">${o}</span>`:'<span class="go">›</span>'}</button>`}).join('');
-  return `<div class="top"><button class="pill" data-a="home">←</button><div class="nm">Hedeflerimiz<small>${syH()}</small></div>${av(ui.user,40)}</div>${tiles}`;
+  const trip=`<a class="hc" href="seyahat.html?u=${ui.user}"><span class="ic s" style="background:linear-gradient(135deg,#0ea5e9,#22c55e);font-size:34px;box-shadow:none">✈️</span><span class="t"><b>Seyahat</b><small>Gideceğimiz yerler, rota ve gün gün plan</small></span><span class="go">›</span></a>`;
+  return `<div class="top"><button class="pill" data-a="home">←</button><div class="nm">Hedeflerimiz<small>${syH()}</small></div>${av(ui.user,40)}</div>${trip}${tiles}`;
 }
 function glView(){
   const K=GK[ui.gk],o=gOpen(ui.gk);
